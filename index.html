@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Hug Day Zarish & Sameer</title>
+    <style>
+        body {
+            background-color: #ffeef2;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        h1 { color: #d63384; margin-top: 20px; }
+
+        /* Countdown Style */
+        #countdown {
+            font-size: 1.5rem;
+            color: #555;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        /* Message Box */
+        #message {
+            height: 50px;
+            font-size: 1.2rem;
+            color: #444;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        /* The Hugging Scene */
+        .hug-container {
+            position: relative;
+            width: 300px;
+            height: 250px;
+            margin-top: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .character {
+            font-size: 80px;
+            position: absolute;
+            transition: all 1s ease-in-out;
+            text-align: center;
+        }
+
+        .name-label {
+            font-size: 18px;
+            font-weight: bold;
+            display: block;
+            color: #333;
+        }
+
+        #zarish { left: 0; }
+        #sameer { right: 0; }
+
+        /* Hug Animation Class */
+        .hug-active #zarish { left: 70px; transform: rotate(10deg); }
+        .hug-active #sameer { right: 70px; transform: rotate(-10deg); }
+
+        .heart {
+            position: absolute;
+            top: 20%;
+            font-size: 30px;
+            opacity: 0;
+            color: red;
+        }
+
+        .hug-active .heart {
+            animation: floatHeart 2s infinite;
+        }
+
+        @keyframes floatHeart {
+            0% { opacity: 0; transform: translateY(0); }
+            50% { opacity: 1; transform: translateY(-50px); }
+            100% { opacity: 0; transform: translateY(-100px); }
+        }
+
+        button {
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 30px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+        }
+
+        button:hover { background-color: #ff758f; }
+    </style>
+</head>
+<body>
+
+    <h1>Happy Hug Day! 🤗</h1>
+
+    <div id="countdown">Loading Countdown...</div>
+
+    <div id="message"></div>
+
+    <div class="hug-container" id="hugZone">
+        <div class="heart">❤️</div>
+        <div class="heart" style="left: 40%;">💖</div>
+        <div class="heart" style="left: 60%;">💗</div>
+        
+        <div id="zarish" class="character">
+            <span class="name-label">Zarish</span>
+            🐼
+        </div>
+        <div id="sameer" class="character">
+            <span class="name-label">Sameer</span>
+            🦁
+        </div>
+    </div>
+
+    <button onclick="startHug()">Give a Virtual Hug!</button>
+
+    <script>
+        // 1. Countdown Logic
+        function updateCountdown() {
+            const now = new Date();
+            const endOfDay = new Date();
+            endOfDay.setHours(23, 59, 59);
+
+            const diff = endOfDay - now;
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / 1000 / 60) % 60);
+            const secs = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('countdown').innerText = 
+                `Time left for Hug Day: ${hours}h ${mins}m ${secs}s`;
+        }
+        setInterval(updateCountdown, 1000);
+
+        // 2. Typewriter Effect
+        const text = "Sending you a warm embrace! You are amazing... ✨";
+        let i = 0;
+        function typeWriter() {
+            if (i < text.length) {
+                document.getElementById("message").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 100);
+            }
+        }
+        window.onload = typeWriter;
+
+        // 3. Hug Function
+        function startHug() {
+            const container = document.getElementById('hugZone');
+            container.classList.add('hug-active');
+            
+            // Text change
+            document.getElementById("message").innerHTML = "<b>Zarish and Sameer are hugging! ❤️</b>";
+            
+            setTimeout(() => {
+                alert("Hug sent successfully! 🤗");
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
